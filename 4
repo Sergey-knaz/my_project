@@ -1,0 +1,291 @@
+from matplotlib.style import available
+
+name= "ada lovelace"
+print(name.title())
+#переменная title все слова делает\пишит с большой буквы
+
+name = "Ada Lovelace"
+print(name.upper())
+print(name.lower())
+# переменные upper делает все буквы большими, а lowet делает все буквы маленькими
+
+# как работает f first last ?????
+
+#favorite.language = "python " разобраться
+print("Languages:\n\tPython\n\tC++\n\tJavaScript\n\tJava")
+# \n это энтер, \t это пробел
+
+print(0.2+0.1)
+print(4/2)
+
+name=['Ден', 'Софа', 'Вика', 'Влад' , 'Назар']
+
+print(name[0].upper())
+print(name)
+name[0]='Андрей'
+print(name)
+name.append('Кирилл')
+print(name)
+name_1=[]
+name_1.append('Олег')
+name_1.append('Катя')
+# append добавляет значения в список в конце
+print(name_1)
+name_1.insert(0, 'Димитрий')
+# insert добавляет в любое место
+print(name_1)
+name_1.insert(3, 'Генадий')
+print(name_1)
+del(name_1[0])
+# del уничтижает значения из списка
+print(name_1)
+poped_name_1= name_1.pop(0)
+print(poped_name_1)
+print(name_1)
+#pop не убивает, но убирает из списка в пустоту
+print('Мы приветвуем',poped_name_1)
+#remove что бы убирать из списка конретные объекты
+name_1.remove('Генадий')
+print(name_1)
+too_expensive = 'Катя'
+name_1.remove(too_expensive)
+print(name_1)
+print('Осталась только',too_expensive)
+
+cars=['bmw','audi','toyota','subaru']
+cars.sort()
+print(cars)
+#sort меняет порядок списка, но временно
+cars.sort(reverse=True)
+print(cars)
+print('Here is the original list:')
+print(cars)
+print('\nHere in the sorted list:')
+print(sorted(cars))
+#sorted список изменен временно
+cars.append('subaru')
+print(cars)
+cars.reverse()
+print(cars)
+print(len(cars))
+print(cars[-1])
+magicians=['alice','david','carolina']
+for magician in magicians:
+    print(magician)
+#для каждого фокусника в списке вывести его имя, то есть взять значение из переменной magicians и сохранить его в переменной magician
+for magician in magicians:
+#для переменной magician нужно взять из magicians
+    print(f'{magician.title()},that was a great trick!')
+    print(f'I can`t wait to see your next trick,'f'{magician.title()}\n')
+    print('Thank you!')
+pizzas=['ананасовая','пеперони','грибами']
+for pizza in pizzas:
+    print(f'I like,'f'{pizza.title()}\n')
+    print('I relly love pizza')
+# range создает диапозон
+for value in range(6):
+    print(value)
+
+numbers = list(range(1,6))
+print(numbers)
+
+even_numbers = list(range(2,11,2))
+print(even_numbers)
+
+squares=[]
+for value in range(1,11):
+    square= value**2
+    squares.append(square)
+print(square)
+
+squares=[]
+for value in range(1,11):
+    squares.append(value**2)
+print(squares)
+# append , insert в чем разница между ?
+
+digist=[1,2,3,4,5,6,7,8,9,0]
+min(digist)
+print(min(digist))
+print(max(digist))
+print(sum(digist))
+
+squares=[value**2 for value in range(1,11)]
+print(squares)
+
+works=list(range(1,21))
+print(works)
+
+even_numbers = list(range(1,21,1))
+print(even_numbers)
+
+even_numbers = list(range(3,31,1))
+print(even_numbers)
+
+squares=[value**3 for value in range(1,11)]
+print(squares)
+#работа с частями списка и диапозонов
+players= ['Кирилл','Назар','Веня','Денис']
+print(players[0:3])
+print(players[:2])
+# :2 ему все равно на задних ему нужны переднии, а 2: ему все равно на передних ему нужны задниии
+print(players[2:])
+print('Here are the first the playares on my team')
+for player in players[:3]:
+    print(player.title())
+# ([:]) скопировал список
+my_food = ['pizza','falafel','carrot cake',"крембрюле","ананас"]
+freand_food= my_food[:]
+my_food.append('cannoli')
+freand_food.append('ice cream')
+print('My favorite food are:')
+print(my_food)
+print("\nMy fryends favorite food are:")
+print(freand_food)
+
+print('The irst three items in the list are:',my_food[:3])
+print('The first three items in the list are:',my_food[1:4])
+print('The last three items in the list are:',my_food[-3:])
+
+# tuples immutable кортеж неизменяемый
+dimensions = (200,50)
+print(dimensions[0])
+print(dimensions[1])
+for dimension in dimensions:
+    print(dimension)
+
+dimensions = (200,50)
+print('Original dimensions:')
+for dimension in dimensions:
+    print(dimension)
+dimensions = (400,100)
+print('\nModified dimensions:')
+for dimension in dimensions:
+    print(dimension)
+# if роверка условий
+
+cars=['bmw','audi','toyota','subaru']
+for car in cars:
+    if car == 'bmw':
+        print(car.upper())
+    else:
+        print(car.title())
+
+requested_toppping='mushrooms'
+if requested_toppping != 'anchovies':
+    print('Hold the anchovies')
+
+answer = 17
+if answer !=42:
+    print('The is not the correct answer. Please try again.')
+
+# and и or два варианта для проверки условий
+
+age_0 = 22
+age_1 = 19
+if (age_0>=21) or (age_1>=21):
+    print('olo')
+
+# переменная not
+banned_user = ['andrew','carolina','david']
+user='marie'
+if user not in banned_user:
+    print(f'{user.title()} you can post a response if you wish')
+# логическое выражение if условие: действие
+age =19
+if age >= 18:
+    print('You are old enough')
+# if проверяет ложь или правда ,а else если ложно, то идет по другому сценарию
+age=17
+if age>=18:
+    print('You are old enough to vote')
+    print('Have you registered to vote yet?')
+else:
+    print('Sorry, you are old enough to vote')
+    print('Please register to vote as soon as you turn 18')
+# if elif else
+age =12
+if age<4:
+    print('Your admission cost is 0')# if проверяет правда это или ложь
+elif age<18: # это как проверяет правда это или ложь ,но смотрит на
+    print('Your admission cost is 25')
+else:
+    print('Your admission cost is 40')
+
+age=12
+if age<4:
+    price=0
+elif age<18:
+    price=25
+else:
+    price=40
+print(f'Your administration cost is ${price}')
+
+#elif сколько угодно
+age=66
+if age<4:
+    price=0
+elif age<18:
+    price=25
+elif age<65:
+    price=40
+else:
+    price=20
+print(f'Your administration cost is ${price}')
+
+age=12
+if age<4:
+    price=0
+elif age<18:
+    price=25
+elif age<65:
+    price=40
+elif age>=65:
+    price=20
+print(f'Your administration cost is ${price}')
+
+requested_toppping=['mushrooms','extra cheese']
+if 'mushrooms' in requested_toppping:
+    print('Adding mushrooms')
+if 'pepperoni' in requested_toppping:
+    print('Adding pepperoni')
+if 'extra cheese' in requested_toppping:
+    print('Adding extra cheese')
+print('\nFinished making your pizza')
+
+alien_color='green','yellow','red'
+if 'green' in alien_color:
+    print('green win $ 5')
+else:
+    alien_color != 'green'
+    print('green 0')
+
+requested_topppings=['mushrooms','extra cheese','green pepperoni']
+for requested_toppping in requested_topppings:
+    print(f'Adding {requested_toppping}')
+    print('\nFinished making your pizza')
+
+requested_topppings=['mushrooms','extra cheese','green pepperoni']
+for requested_toppping in requested_topppings:
+    if requested_toppping == 'green pepperoni':
+        print('Sorry, we are out of green pepperoni right now')
+    else:
+        print(f'Adding {requested_toppping}')
+        print('\nFinished making your pizza')
+
+requested_topppings=[]
+if requested_topppings:
+    for requested_toppping in requested_topppings:
+        print(f'Adding {requested_toppping}')
+    print('\nFinished making your pizza')
+else:
+    print('Are you sure you want a plain pizza?')
+
+available_toppings = ['mushrooms','olives','green pepperoni','pepperoni','pineapple','extra cheese']
+requested_topppings= ['mushrooms','french fries','extra cheese']
+for requested_toppping in requested_topppings:
+    if requested_toppping in available_toppings:
+      print(f'Adding {requested_toppping}')
+else:
+    print(f'Sorry, we don`t have {requested_toppping}')
+    print('\nFinished making your pizza')
