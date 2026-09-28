@@ -1,0 +1,65 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Настройки "холста"
+W, H = 800, 800
+center_x, center_y = W / 2, H / 2
+
+# Создаем сетку координат для каждого пикселя (x и y)
+y, x = np.ogrid[:H, :W]
+
+# Считаем расстояние от центра для каждого пикселя
+dist = np.sqrt((x - center_x)**2 + (y - center_y)**2)
+
+# 2. Рисуем фон (звездное небо)
+np.random.seed(42) # Для повторяемости результата
+background = np.random.rand(H, W) * 0.15 # Тусклый космический шум
+
+# Добавляем яркие точки-звезды
+num_stars = 1500
+stars_x = np.random.randint(0, W, num_stars)
+stars_y = np.random.randint(0, H, num_stars)
+background[stars_y, stars_x] = np.random.uniform(0.6, 1.0, num_stars)
+
+# 3. Рисуем "Тень" черной дыры (горизонт событий)
+shadow_r = 100
+background[dist < shadow_r] = 0 # Делаем центр абсолютно черным
+
+# 4. Фотонное кольцо (свет, который кружится на самой грани падения)
+photon_r = 105
+photon_width = 3
+photon_mask = (dist >= photon_r) & (dist < photon_r + photon_width)
+background[photon_mask] = 1.0 # Максимальная яркость
+
+# 5. Аккреционный диск (вращающийся диск из газа и пыли)
+# Чтобы он был под углом, используем уравнение эллипса
+a = 250 # Большая полуось (ширина)
+b = 80  # Малая полуось (высота, сплюснутость)
+ellipse_dist = (x - center_x)**2 / a**2 + (y - center_y)**2 / b**2
+
+# Задаем толщину диска
+disk_inner = 0.8
+disk_outer = 1.0
+disk_mask = (ellipse_dist >= disk_inner) & (ellipse_dist <= disk_outer)
+
+# Эффект Доплера: сторона, которая "летит на нас", ярче
+angle = np.arctan2(y - center_y, x - center_x)
+doppler = 0.6 + 0.4 * np.cos(angle)
+
+# Затухание яркости от внутреннего края к внешнему
+fade = 1.0 - (ellipse_dist[disk_mask] - disk_inner) / (disk_outer - disk_inner)
+
+# Собираем яркость диска
+disk_brightness = fade * doppler[disk_mask]
+background[disk_mask] = np.maximum(background[disk_mask], disk_brightness)
+
+# 6. Финальный штрих: перекрываем центр диска тенью черной дыры
+background[dist < shadow_r] = 0
+
+# 7. Визуализация!
+plt.figure(figsize=(8, 8), facecolor='black')
+# cmap='inferno' или 'magma' дает красивые огненные цвета
+plt.imshow(background, cmap='inferno', interpolation='bilinear')
+plt.axis('off') # Убираем оси координат
+plt.title('Black Hole Simulation (Day 1)', color='white', pad=20)
+plt.show()
