@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "QR текущей вкладки",
+  "version": "1.0",
+  "description": "Генерирует QR-код для ссылки открытой страницы",
+  "permissions": [
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
